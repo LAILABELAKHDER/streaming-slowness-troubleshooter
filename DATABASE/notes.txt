@@ -1,0 +1,20 @@
+sudo systemctl start mongod (start mongodb en arriere plan)
+sudo systemctl status mongod 
+#par defaut mongodb started mongodb://localhost:27017
+
+#u can interact with db by cli or mongodb compass 
+mongosh ; mongodb cli 
+
+#u could connect to database from compass by passing mongodb url running on and click connect , then u could create database by cliking on plus on this connectionv
+ 
+ envirnmt virtuel : 
+source venv/bin/activate
+ python -m venv venv
+
+ to start ur fastapi server ; 
+ uvicorn app:app --reaload 
+
+consultable depuis : 
+ ouvre mongodb compass et clique sur connect sur cette url mongodb://localhost:27017 pour acceder a ta base de donnees 
+ ou depuis  Swagger UI – L’interface FastAPI: http://127.0.0.1:8000/docs
+ 

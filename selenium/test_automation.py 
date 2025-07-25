@@ -1,0 +1,74 @@
+#!/usr/bin/env python3
+import sys
+from time import sleep
+from time import time
+from selenium import webdriver
+from selenium.webdriver.chrome.service import Service
+from webdriver_manager.chrome import ChromeDriverManager
+from selenium.webdriver.common.by import By
+from selenium.webdriver.support.ui import WebDriverWait
+from selenium.webdriver.support import expected_conditions as EC
+from selenium.webdriver.support.ui import WebDriverWait
+import urllib.parse
+
+# Vérification des arguments
+if len(sys.argv) != 3:
+    print("Usage: python vvautomation.py <url_video> <scenario_id>")
+    sys.exit(1)
+
+# Configuration Chrome
+timeout = 30  # temps max pour attendre les éléments
+chrome_options = webdriver.ChromeOptions()
+chrome_options.add_argument('--no-sandbox')
+chrome_options.add_argument('--disable-gpu')
+chrome_options.add_argument('--disable-software-rasterizer')
+chrome_options.add_argument('--disable-dev-shm-usage')
+chrome_options.add_argument('--start-maximized')
+chrome_options.add_argument('--disable-infobars')
+chrome_options.add_argument('--disable-extensions')
+chrome_options.add_argument('--remote-debugging-port=9222')
+chrome_options.add_argument('--disable-background-networking')
+chrome_options.add_argument('--disable-sync')
+chrome_options.add_argument('--metrics-recording-only')
+chrome_options.add_argument('--disable-default-apps')
+chrome_options.add_argument('--autoplay-policy=no-user-gesture-required')
+
+
+
+
+url_video=sys.argv[1]
+scenario_id=sys.argv[2]
+
+
+driver = webdriver.Chrome(
+    service=Service(ChromeDriverManager().install()),
+    options=chrome_options
+)
+driver.get("https://www.google.com")
+
+sleep(3)
+timeouts=0
+
+
+# Chargement du player
+driver.get( '/home/laila-belakhdar/wemon-video/selenium/video1/dash/player.html')
+
+time.sleep(10)
+
+def test_rechercheinit(): 
+     recherche=driver.find_element(By.ID, 'videoPlayer')
+     recherche.click()
+     # Vérifie que la vidéo a démarré (pas de Video Start Failure)
+     video_start_failure = driver.find_element(By.ID, "videoStartFailure").text.strip()
+     assert video_start_failure == "No", f" Video start failure detected: status={video_start_failure}"
+     print(" Video started successfully.")
+
+def test_finlecture():
+     # Attendre qu’un indicateur DOM signale la fin 
+     print("Waiting for video to finish...")
+     WebDriverWait(driver, timeout).until(
+        lambda d: d.execute_script("return window.isFinalPlaybackEnded === true")
+    )
+     print(" Video playback completed")
+     assert driver.execute_script("return window.isFinalPlaybackEnded === true")
+
